@@ -34,9 +34,11 @@ a {
 */
 
 /* ここに .container を書く */
-
-
-/* =========================
+.container{
+ max-width: 1000px;
+ margin: 0 auto;
+ padding: 0 20px;
+}/* =========================
    ヘッダー
 ========================= */
 
@@ -48,11 +50,17 @@ a {
 */
 
 .site-header {
-  /* ここに記述 */
+  background-color: #162230;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  margin: 0;
+  height: 70px;
+
 }
 
 .site-title {
-  /* ここに記述 */
+  color: #f3f4f6;
+  font-size: 20px;
 }
 
 /* =========================
@@ -60,15 +68,18 @@ a {
 ========================= */
 
 .main-content {
-  /* ここに記述 */
 }
 
 .section-title {
-  /* ここに記述 */
+  font-size: 30px;
+  margin-top: 50px;
+  margin-bottom: 0;
 }
 
 .section-description {
-  /* ここに記述 */
+  font-size: 15px;
+  margin-top: 10px;
+  color: #5a6166;
 }
 
 /* =========================
@@ -81,53 +92,87 @@ a {
   - カード間に余白を付ける
   - Flexboxを使う
 */
-
 .card-list {
-  /* ここに記述 */
-}
+  display: flex;
+  justify-content: center;
+  gap: 24px;}
 
 .profile-card {
-  /* ここに記述 */
+  flex: 1;
+  background-color: white;
+  border-radius: 12px;
+  width: 300px;
+  height: 50%;
+  box-shadow: 0 2px 8px #d1d5db;
+  margin-right: 15px;
+  margin-bottom: 30px;
 }
 
 .profile-image {
-  /* ここに記述 */
+  border-radius: 12px;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
 }
 
 .card-body {
-  /* ここに記述 */
+  height: 200px;
+  margin-left: 20px;
 }
 
 .card-role {
-  /* ここに記述 */
+  color: #1635ff;
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 0;
+  text-transform: uppercase;
 }
 
 .card-name {
-  /* ここに記述 */
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .card-text {
-  /* ここに記述 */
+  font-size: 13px;
 }
 
 .card-button {
-  /* ここに記述 */
+  background-color: #1635ff;
+  color:#fff;
+  font-size: 13px;
+  border-radius: 20px;
+  height: 40px;
+  width: 100px;
+  border: none;
+  font-weight: bold;
 }
 
 .card-button:hover {
-  /* ここに記述 */
+  background-color: #162583;
 }
+
 
 /* =========================
    フッター
 ========================= */
-
 .site-footer {
-  /* ここに記述 */
+  background-color: #162230;
+  height: 35px;
+}
+
+.site-footer .container {
+  height: 100%;
+  display: flex;
+  align-items: center;  
+  justify-content: center;
 }
 
 .footer-text {
-  /* ここに記述 */
+  color: #fff;
+  font-size: 10px;
+  margin: 0;
 }
 
 /* =========================
@@ -142,18 +187,20 @@ a {
 
 @media (max-width: 768px) {
   .main-content {
-    /* ここに記述 */
+    padding: 20px 0;
   }
 
   .section-title {
-    /* ここに記述 */
+    font-size: 24px;
   }
 
   .card-list {
-    /* ここに記述 */
+    flex-direction: column;
+    align-items: center;
   }
 
   .profile-card {
-    /* ここに記述 */
+    width: 100%;
+    max-width: 400px;
   }
 }
