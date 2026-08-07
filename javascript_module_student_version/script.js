@@ -42,79 +42,88 @@ const users = [
     imageUrl: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=80"
   }
 ];
+// HTML要素を取得
+const cardListElement =document.getElementById("cardList")
+const resultCountElement = document.getElementById("resultCount");
+const emptyMessageElement = document.getElementById("emptyMessage");
+const profileCardTemplate = document.getElementById("profileCardTemplate");
+const searchInputElement = document.getElementById("searchInput");
+const searchButtonElement = document.getElementById("searchButton");
 
-// TODO: 必要なHTML要素を取得してください
-// 例: document.querySelector("#cardList")
+// 表示件数を更新
+function updateResultCount(count) {
+  resultCountElement.textContent = `${count}件表示`;
+}
 
-/** NOTE: 必要なHTML要素を取得してからコメントアウトを解除してください */
-// function updateResultCount(count) {
-//   resultCountElement.textContent = `${count}件表示`;
-// }
+// 検索結果が0件のときのメッセージ表示/非表示を切り替え
+function toggleEmptyMessage(shouldShow) {
+  emptyMessageElement.classList.toggle("is-hidden", !shouldShow);
+}
 
-/** NOTE: 必要なHTML要素を取得してからコメントアウトを解除してください */
-// 検索結果が0件のときのメッセージ表示/非表示を切り替えます。
-// function toggleEmptyMessage(shouldShow) {
-//   emptyMessageElement.classList.toggle("is-hidden", !shouldShow);
-// }
+// ユーザーデータ1件分のカード要素をテンプレートから生成
+function createCard(user) {
+  // template要素を複製して、カードの土台を作成
+  const cardFragment = profileCardTemplate.content.cloneNode(true);
+  const imageElement = cardFragment.querySelector(".profile-image");
+  const roleElement = cardFragment.querySelector(".profile-role");
+  const nameElement = cardFragment.querySelector(".profile-name");
+  const descriptionElement = cardFragment.querySelector(".profile-description");
 
-/** NOTE: 必要なHTML要素を取得してからコメントアウトを解除してください */
-// ユーザーデータ1件分のカード要素をテンプレートから生成します。
-// function createCard(user) {
-//   // template要素を複製して、カードの土台を作成します。
-//   const cardFragment = profileCardTemplate.content.cloneNode(true);
-//   const imageElement = cardFragment.querySelector(".profile-image");
-//   const roleElement = cardFragment.querySelector(".profile-role");
-//   const nameElement = cardFragment.querySelector(".profile-name");
-//   const descriptionElement = cardFragment.querySelector(".profile-description");
+  // カードの中身
+  imageElement.src = user.imageUrl;
+  imageElement.alt = `${user.name}のプロフィール画像`;
+  roleElement.textContent = user.role;
+  nameElement.textContent = user.name;
+  descriptionElement.textContent = user.description;
 
-//   // 渡されたユーザー情報でカード内容を埋めます。
-//   imageElement.src = user.imageUrl;
-//   imageElement.alt = `${user.name}のプロフィール画像`;
-//   roleElement.textContent = user.role;
-//   nameElement.textContent = user.name;
-//   descriptionElement.textContent = user.description;
+  return cardFragment;
+}
 
-//   return cardFragment;
-// }
-
-// TODO: 一覧表示を行う関数を作成してください
-// 要件:
-// - 引数で受け取ったデータ配列をもとにカードを表示する
-// - cardListの中身を更新する
-// - resultCountに表示件数を反映する
-// - データが0件なら emptyMessage を表示する
+// ユーザー一覧を画面に表示
 function renderCards(userList) {
-  // 再描画前に既存のカードをクリアします。
-  // cardListElement.innerHTML = "";
-  /**
-   * TODO: ユーザーごとにカードを作成してDOMに追加します。
-   * DOMへの追加メソッドはappendChildメソッドを使用します。
-   */
+  // 再描画前に既存のカードをクリア
+  cardListElement.innerHTML = "";
+  // ユーザーごとにカード作成、追加
+  for (let i = 0; i < userList.length; i++) {
+    const user = userList[i];
+  const card = createCard(user);
+  cardListElement.appendChild(card);
+  }
+  // 件数表示と空状態メッセージを最新状態に同期
+  updateResultCount(userList.length);
+  toggleEmptyMessage(userList.length === 0);
 
-  // TODO: 件数表示と空状態メッセージを最新状態に同期します。
 }
 
-// TODO: 検索・絞り込みを行う関数を作成してください
-// 要件:
-// - 空文字の場合は全件表示
-// - 名前または役職にキーワードを含むユーザーのみを返します。
+//  検索・絞り込みを行う関数
 function filterUsers(keyword) {
-  // 前後空白を除去し、大文字小文字を区別しない比較用に正規化します。
+  // 前後空白を除去し、大文字小文字を区別しない比較用に正規化
   const normalizedKeyword = keyword.trim().toLowerCase();
-
-  // TODO: 空文字の場合は全件表示します。
-
-  // TODO: 名前または役職にキーワードを含むユーザーのみを返します。
+  // 空文字の場合は全件表示
+  if(normalizedKeyword === ""){
+    return users;
+  }
+// 名前または役職にキーワードを含むユーザーのみ返却
+   return users.filter((user) => {
+    return (
+  user.name.includes(normalizedKeyword) ||
+  user.role.includes(normalizedKeyword)
+);
+});
 }
 
-// TODO: 検索入力の現在値を使って一覧を再描画してください
-// 要件:
-// - 入力値の取得
-// - filterUsers を呼び出して一覧を再描画します。
+// 検索結果で一覧を表示
 function handleSearch() {
-  // TODO: 入力値の取得
-  // TODO: filterUsers を呼び出して一覧を再描画します。
+  const keyword = searchInputElement.value;
+  const result = filterUsers(keyword);
+  renderCards(result);
 }
 
-// TODO: 初回表示処理を実装してください
-// 画面を開いたときに users が一覧表示されるようにする
+// 検索ボタンクリック時に検索処理を実行
+  searchButtonElement.onclick = () => {
+    handleSearch();
+};
+
+// 画面を開いたときに users を一覧表示
+renderCards(users);
+
