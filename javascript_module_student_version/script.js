@@ -43,7 +43,7 @@ const users = [
   }
 ];
 // HTML要素を取得
-const cardListElement =document.getElementById("cardList")
+const cardListElement = document.getElementById("cardList");
 const resultCountElement = document.getElementById("resultCount");
 const emptyMessageElement = document.getElementById("emptyMessage");
 const profileCardTemplate = document.getElementById("profileCardTemplate");
@@ -92,7 +92,6 @@ function renderCards(userList) {
   // 件数表示と空状態メッセージを最新状態に同期
   updateResultCount(userList.length);
   toggleEmptyMessage(userList.length === 0);
-
 }
 
 //  検索・絞り込みを行う関数
@@ -106,8 +105,8 @@ function filterUsers(keyword) {
 // 名前または役職にキーワードを含むユーザーのみ返却
    return users.filter((user) => {
     return (
-  user.name.includes(normalizedKeyword) ||
-  user.role.includes(normalizedKeyword)
+  user.name.toLowerCase().includes(normalizedKeyword) ||
+  user.role.toLowerCase().includes(normalizedKeyword)
 );
 });
 }
